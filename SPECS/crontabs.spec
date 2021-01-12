@@ -1,17 +1,17 @@
-%global snap_release 20150630git
+%global snap_release 20190603
 Summary: Root crontab files used to schedule the execution of programs
 Name: crontabs
 Version: 1.11
-Release: 16.%{snap_release}%{?dist}
+Release: 17.%{snap_release}git%{?dist}
 License: Public Domain and GPLv2
-Group: System Environment/Base
-URL: https://fedorahosted.org/crontabs 
-Source0: https://fedorahosted.org/releases/c/r/crontabs/%{name}-%{version}-1.%{snap_release}.tar.gz
+URL: https://github.com/cronie-crond/crontabs
+Source0: https://github.com/cronie-crond/crontabs/releases/download/crontabs-%{snap_release}/%{name}-%{version}-%{snap_release}git.tar.gz
 BuildArch: noarch
+Requires: sed
 Recommends: cronie
 
 %description
-This package is used by Fedora mainly for executing files by cron.
+This package is used mainly for executing files by cron.
 
 The crontabs package contains root crontab files and directories.
 You will need to install cron daemon to run the jobs from the crontabs.
@@ -41,11 +41,7 @@ install -m644 ./{crontabs,run-parts}.4 $RPM_BUILD_ROOT/%{_mandir}/man4/
 mkdir -p $RPM_BUILD_ROOT/etc/sysconfig/
 touch $RPM_BUILD_ROOT/etc/sysconfig/run-parts
 
-%clean
-rm -rf $RPM_BUILD_ROOT
-
 %files
-%defattr(-,root,root,-)
 %{!?_licensedir:%global license %%doc}
 %license COPYING
 %config(noreplace) /etc/crontab
@@ -58,6 +54,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man4/*
 
 %changelog
+* Wed Jan 06 2021 Ondřej Pohořelský <opohorel@redhat.com> - 1.11-17.20190603git
+- update to the latest release
+- add sed require
+- remove %%clean section
+- remove obsolete Group tag
+- fix upstream URL
+- Resolves: rhbz#1696449, rhbz#1703982
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.11-16.20150630git
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
